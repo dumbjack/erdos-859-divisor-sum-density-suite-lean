@@ -1,0 +1,71 @@
+version: v0.4
+project:
+  name: erdos_859_divisor_sum_density_suite
+  description: Unified Lean 4 formalization of positive density and Erdős's logarithmic upper/lower density bounds for divisor-sum representable integers (Erdős Problem 859).
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N25
+  - 11A25
+  - 11B05
+sources:
+- title: Some extremal problems in combinatorial number theory
+  authors:
+  - Paul Erdős
+  location: Mathematical Essays Dedicated to A. J. Macintyre, Ohio University Press (1970), pp. 123-133
+  type: paper
+  relationship: formalizes
+  note: 'Proves existence of the natural density d_t of integers whose distinct divisors can sum to t and establishes polylogarithmic bounds (log t)^{-c_3} < d_t < (log t)^{-c_4} for sufficiently large t. Target theorems in this unified bundle: Erdos859.erdos_859.variants.erdos_upper_lower_bounds, Erdos859.erdos_859.variants.positive_density.'
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/859.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/859.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statements: Erdos859.erdos_859.variants.erdos_upper_lower_bounds, Erdos859.erdos_859.variants.positive_density.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/384a0d0e79b08027ae992a3feda8fa75c794806a/FormalConjectures/ErdosProblems/859.lean
+  relationship: adapts
+  note: Adapted all 2 target statements from upstream commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
+- id: https://github.com/dumbjack/erdos-859-divisor-sum-density-lean/tree/b0948fb52a847f2a0ee7f112d4b92680e20c4135
+  relationship: supersedes
+  note: Consolidated into unified repository erdos-859-divisor-sum-density-suite-lean.
+- id: https://github.com/dumbjack/erdos-859-positive-density-lean/tree/78f304b2715c76d02b79635bef46c3addd1f657f
+  relationship: supersedes
+  note: Consolidated into unified repository erdos-859-divisor-sum-density-suite-lean.
+status:
+  scope: Unified Lean 4 formalization of 2 theorems from google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/859.lean); 0 sorry in Solution, while Challenge.lean intentionally retains sorry placeholders for comparator verification.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria, coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon generated and refined the Lean formalization and assisted with verification under human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean compilation, axiom checks, and upstream alignment checks. No independent human review of the mathematical proofs is claimed.
+alignment:
+  namespace: Erdos859
+  statements:
+  - name: erdos_859.variants.erdos_upper_lower_bounds
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/859.lean at commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
+  - name: erdos_859.variants.positive_density
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/859.lean at commit 384a0d0e79b08027ae992a3feda8fa75c794806a.
